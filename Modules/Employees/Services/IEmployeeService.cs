@@ -1,0 +1,12 @@
+using Kairo.Api.Modules.Employees.Models;
+
+namespace Kairo.Api.Modules.Employees.Services;
+
+public interface IEmployeeService
+{
+    Task<List<EmployeeResponse>> GetAllAsync(CancellationToken cancellationToken);
+    Task<EmployeeResponse?> GetByIdAsync(Guid id, CancellationToken cancellationToken);
+    Task<EmployeeResponse> CreateAsync(
+        CreateEmployeeRequest request,
+        CancellationToken cancellationToken);
+}
