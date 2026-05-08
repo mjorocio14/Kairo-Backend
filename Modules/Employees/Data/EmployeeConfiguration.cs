@@ -31,6 +31,7 @@ public class EmployeeConfiguration : IEntityTypeConfiguration<Employee>
             .HasMaxLength(100);
 
         builder.Property(employee => employee.HourlyRate)
+            .IsRequired()
             .HasColumnType("decimal(18,2)");
     }
 }

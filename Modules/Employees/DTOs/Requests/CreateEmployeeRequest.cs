@@ -8,13 +8,21 @@ public class CreateEmployeeRequest
     [MaxLength(100)]
     public string FirstName { get; set; } = string.Empty;
 
+    [MaxLength(100)]
+    public string? MiddleName { get; set; }
+
     [Required]
     [MaxLength(100)]
     public string LastName { get; set; } = string.Empty;
 
+    [MaxLength(100)]
+    public string? Suffix { get; set; }
+
     [Required]
+    [MaxLength(100)]
     public string Position { get; set; } = string.Empty;
 
+    [Required]
     [Range(0.01, double.MaxValue)]
     public decimal HourlyRate { get; set; }
 }
