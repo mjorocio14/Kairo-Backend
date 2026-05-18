@@ -1,6 +1,6 @@
-namespace Kairo.Api.Modules.Employees.Models;
+namespace Kairo.Api.Modules.Employees.DTOs.Responses;
 
-public class CreateEmployeeResponse
+public class EmployeeResponse
 {
     public Guid Id { get; set; }
     public string FirstName { get; set; } = string.Empty;

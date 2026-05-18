@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
-using Kairo.Api.Modules.Employees.DTO.Responses;
 using Kairo.Api.Modules.Employees.Services;
+using Kairo.Api.Modules.Employees.DTOs.Responses;
+using Kairo.Api.Modules.Employees.DTOs.Requests;
 
 namespace Kairo.Api.Modules.Employees.Controllers;
 

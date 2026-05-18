@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Kairo.Api.Modules.Employees.Models;
+namespace Kairo.Api.Modules.Employees.DTOs.Requests;
 
 public class CreateEmployeeRequest
 {

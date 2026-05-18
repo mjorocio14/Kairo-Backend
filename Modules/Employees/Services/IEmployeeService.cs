@@ -1,4 +1,5 @@
-using Kairo.Api.Modules.Employees.Models;
+using Kairo.Api.Modules.Employees.DTOs.Requests;
+using Kairo.Api.Modules.Employees.DTOs.Responses;
 
 namespace Kairo.Api.Modules.Employees.Services;
 
