@@ -34,6 +34,12 @@ public class EmployeeRepository : IEmployeeRepository
         await _dbContext.Employees.AddAsync(employee, cancellationToken);
     }
 
+    public Task Update(Employee employee,CancellationToken cancellationToken)
+    {
+        _dbContext.Employees.Update(employee);
+        return Task.CompletedTask;
+    }
+
     public async Task SaveChangesAsync(CancellationToken cancellationToken)
     {
         await _dbContext.SaveChangesAsync(cancellationToken);

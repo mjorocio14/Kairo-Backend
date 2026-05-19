@@ -10,4 +10,8 @@ public interface IEmployeeService
     Task<EmployeeResponse> CreateAsync(
         CreateEmployeeRequest request,
         CancellationToken cancellationToken);
+    Task<EmployeeResponse?> UpdateAsync(
+        Guid id,
+        UpdateEmployeeRequest request,
+        CancellationToken cancellationToken);
 }

@@ -19,6 +19,11 @@ public class CreateEmployeeRequest
     public string? Suffix { get; set; }
 
     [Required]
+    [EmailAddress]
+    [MaxLength(254)]
+    public string Email { get; set; } = string.Empty;
+
+    [Required]
     [MaxLength(100)]
     public string Position { get; set; } = string.Empty;
 

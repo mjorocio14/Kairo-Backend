@@ -2,9 +2,11 @@ using Microsoft.AspNetCore.Mvc;
 using Kairo.Api.Modules.Employees.Services;
 using Kairo.Api.Modules.Employees.DTOs.Responses;
 using Kairo.Api.Modules.Employees.DTOs.Requests;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Kairo.Api.Modules.Employees.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/employees")]
 public class EmployeesController : ControllerBase
@@ -50,5 +52,21 @@ public class EmployeesController : ControllerBase
             nameof(GetById),
             new { id = employee.Id },
             employee);
+    }
+
+    [HttpPut("{id:guid}")]
+    public async Task<ActionResult<EmployeeResponse>> Update(
+        Guid id,
+        UpdateEmployeeRequest request,
+        CancellationToken cancellationToken)
+    {
+        var employee = await _employeeService.UpdateAsync(id, request, cancellationToken);
+
+        if (employee is null)
+        {
+            return NotFound();
+        }
+
+        return Ok(employee);
     }
 }

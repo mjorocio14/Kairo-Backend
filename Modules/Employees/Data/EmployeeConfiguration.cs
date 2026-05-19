@@ -23,8 +23,15 @@ public class EmployeeConfiguration : IEntityTypeConfiguration<Employee>
             .IsRequired()
             .HasMaxLength(100);
 
-         builder.Property(employee => employee.Suffix)
-            .HasMaxLength(100);
+        builder.Property(employee => employee.Suffix)
+           .HasMaxLength(100);
+
+        builder.Property(employee => employee.Email)
+            .IsRequired()
+            .HasMaxLength(254);
+
+        builder.HasIndex(employee => employee.Email)
+            .IsUnique();
 
         builder.Property(employee => employee.Position)
             .IsRequired()
