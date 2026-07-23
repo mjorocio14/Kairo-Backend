@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
-using Kairo.Api.Modules.Employees.Models;
-using Kairo.Api.Shared.Data;
+using Kairo_Backend.Shared.Data;
+using Kairo_Backend.Modules.Employees.Models;
 
-namespace Kairo.Api.Modules.Employees.Data;
+namespace Kairo_Backend.Modules.Employees.Data.Repositories;
 
 public class EmployeeRepository : IEmployeeRepository
 {

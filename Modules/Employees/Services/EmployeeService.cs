@@ -1,17 +1,36 @@
-using Kairo.Api.Modules.Employees.Data;
-using Kairo.Api.Modules.Employees.Models;
-using Kairo.Api.Modules.Employees.DTOs.Requests;
-using Kairo.Api.Modules.Employees.DTOs.Responses;
+using Kairo_Backend.Modules.Employees.Models;
+using Kairo_Backend.Modules.Employees.DTOs.Requests;
+using Kairo_Backend.Modules.Employees.DTOs.Responses;
+using Kairo_Backend.Shared.Identity;
+using Microsoft.AspNetCore.Identity;
+using Kairo_Backend.Shared.Data;
+using Kairo_Backend.Modules.Employees.Data.Repositories;
+using Microsoft.AspNetCore.WebUtilities;
+using System.Text;
 
-namespace Kairo.Api.Modules.Employees.Services;
+namespace Kairo_Backend.Modules.Employees.Services;
 
 public class EmployeeService : IEmployeeService
 {
     private readonly IEmployeeRepository _employeeRepository;
+    private readonly UserManager<ApplicationUser> _userManager;
+    private readonly AppDbContext _dbContext;
+    private readonly IEmployeeInvitationSenderService _invitationSender;
+    private readonly IConfiguration _configuration;
 
-    public EmployeeService(IEmployeeRepository employeeRepository)
+    public EmployeeService(
+        IEmployeeRepository employeeRepository,
+        UserManager<ApplicationUser> userManager,
+        AppDbContext dbContext,
+        IEmployeeInvitationSenderService invitationSender,
+        IConfiguration configuration
+    )
     {
         _employeeRepository = employeeRepository;
+        _userManager = userManager;
+        _dbContext = dbContext;
+        _invitationSender = invitationSender;
+        _configuration = configuration;
     }
 
     public async Task<List<EmployeeResponse>> GetAllAsync(
@@ -60,6 +79,15 @@ public class EmployeeService : IEmployeeService
         CreateEmployeeRequest request,
         CancellationToken cancellationToken)
     {
+        await using var transaction = await _dbContext.Database.BeginTransactionAsync(cancellationToken);
+
+        var existingUser = await _userManager.FindByEmailAsync(request.Email);
+
+        if (existingUser is not null)
+        {
+            throw new InvalidOperationException("An account with this email already exists.");
+        }   
+
         var employee = new Employee
         {
             Id = Guid.NewGuid(),
@@ -75,6 +103,33 @@ public class EmployeeService : IEmployeeService
 
         await _employeeRepository.AddAsync(employee, cancellationToken);
         await _employeeRepository.SaveChangesAsync(cancellationToken);
+
+        var user = new ApplicationUser
+        {
+            UserName = request.Email,
+            Email = request.Email,
+            EmployeeId = employee.Id,
+            EmailConfirmed = false
+        };
+
+        var identityResult = await _userManager.CreateAsync(user);
+
+        if (!identityResult.Succeeded)
+        {
+            throw new InvalidOperationException(string.Join(", ", identityResult.Errors.Select(error => error.Description)));
+        }
+
+        var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+
+        var encodedToken = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token));
+
+        var frontendBaseUrl = _configuration["App:FrontendBaseUrl"];
+
+        var setupLink = $"{frontendBaseUrl}/set-password?email={Uri.EscapeDataString(user.Email!)}&token={Uri.EscapeDataString(encodedToken)}";
+
+        await transaction.CommitAsync(cancellationToken);
+
+        await _invitationSender.SendInvitationAsync(user.Email!, setupLink);
 
         return new EmployeeResponse
         {

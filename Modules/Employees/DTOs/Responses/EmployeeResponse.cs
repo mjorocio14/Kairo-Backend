@@ -1,4 +1,4 @@
-namespace Kairo.Api.Modules.Employees.DTOs.Responses;
+namespace Kairo_Backend.Modules.Employees.DTOs.Responses;
 
 public class EmployeeResponse
 {

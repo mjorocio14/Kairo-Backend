@@ -1,10 +1,10 @@
 using Microsoft.AspNetCore.Mvc;
-using Kairo.Api.Modules.Employees.Services;
-using Kairo.Api.Modules.Employees.DTOs.Responses;
-using Kairo.Api.Modules.Employees.DTOs.Requests;
 using Microsoft.AspNetCore.Authorization;
+using Kairo_Backend.Modules.Employees.DTOs.Requests;
+using Kairo_Backend.Modules.Employees.DTOs.Responses;
+using Kairo_Backend.Modules.Employees.Services;
 
-namespace Kairo.Api.Modules.Employees.Controllers;
+namespace Kairo_Backend.Modules.Employees.Controllers;
 
 [Authorize]
 [ApiController]

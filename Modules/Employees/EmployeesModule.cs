@@ -1,15 +1,15 @@
-using Kairo.Api.Modules.Employees.Data;
-using Kairo.Api.Modules.Employees.Services;
+using Kairo_Backend.Modules.Employees.Data.Repositories;
+using Kairo_Backend.Modules.Employees.Services;
 
-namespace Kairo.Api.Modules.Employees;
+namespace Kairo_Backend.Modules.Employees;
 
 public static class EmployeesModule
 {
-    public static IServiceCollection AddEmployeesModule(
-        this IServiceCollection services)
+    public static IServiceCollection AddEmployeesModule(this IServiceCollection services)
     {
         services.AddScoped<IEmployeeRepository, EmployeeRepository>();
         services.AddScoped<IEmployeeService, EmployeeService>();
+        services.AddScoped<IEmployeeInvitationSenderService, EmployeeInvitationSenderService>();
 
         return services;
     }

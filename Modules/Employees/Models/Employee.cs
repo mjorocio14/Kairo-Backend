@@ -1,4 +1,6 @@
-namespace Kairo.Api.Modules.Employees.Models;
+using Kairo_Backend.Shared.Identity;
+
+namespace Kairo_Backend.Modules.Employees.Models;
 
 public class Employee
 {
@@ -11,4 +13,5 @@ public class Employee
     public string Position { get; set; } = string.Empty;
     public decimal HourlyRate { get; set; }
     public DateTime CreatedAtUtc { get; set; }
+    public ApplicationUser? User { get; set; }
 }

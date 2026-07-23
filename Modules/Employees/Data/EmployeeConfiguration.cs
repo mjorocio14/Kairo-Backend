@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Kairo.Api.Modules.Employees.Models;
+using Kairo_Backend.Modules.Employees.Models;
 
-namespace Kairo.Api.Modules.Employees.Data;
+namespace Kairo_Backend.Modules.Employees.Data;
 
 public class EmployeeConfiguration : IEntityTypeConfiguration<Employee>
 {
